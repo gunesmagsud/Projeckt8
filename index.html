@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sneaker Şəkilli Kataloq</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 8vh;
+        }
+
+        .header-title {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #2c3e50;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .header-title h1 {
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-title p {
+            font-size: 15px;
+            color: #555;
+            font-weight: 300;
+        }
+
+        .search-wrapper {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 10px 15px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            display: flex;
+            width: 90%;
+            max-width: 400px;
+            gap: 10px;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease;
+        }
+
+        input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            outline: none;
+            padding: 10px 15px;
+            font-size: 15px;
+            color: #333;
+        }
+
+        input::placeholder {
+            color: #aaa;
+        }
+
+        button {
+            background: #8ec5fc;
+            color: white;
+            border: none;
+            border-radius: 40px;
+            padding: 10px 25px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(142, 197, 252, 0.4);
+        }
+
+        button:hover {
+            background: #7bb5f5;
+            transform: translateY(-2px);
+        }
+
+        #card {
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .profile-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            border: 3px solid #fff;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #f0f0f5;
+        }
+
+        .name-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 25px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f5;
+            font-size: 14px;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: #888;
+            font-weight: 400;
+        }
+
+        .info-value {
+            color: #444;
+            font-weight: 600;
+        }
+
+        .missing {
+            color: #ccc;
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        .error-message {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            color: #e74c3c;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header-title">
+        <h1>Kataloq</h1>
+        <p>Sevimli modelini axtar və tap</p>
+    </div>
+
+    <div class="search-wrapper">
+        <input type="text" id="axtaris" placeholder="Model axtar (məs: Puma Suede)">
+        <button id="axtarBtn">Axtar</button>
+    </div>
+
+    <div id="card"></div>
+
+    <script>
+        const ayaqqabilar = [
+            { model: 'Puma Suede', imgUrl:'image.png' , detallar: { olcu: '42', qiymet: '180 AZN' } },
+            { model: 'New Balance 530', imgUrl: '1.png', detallar: { olcu: '37' } },
+            { model: 'Converse All Star', imgUrl: 'image1.png', detallar: { qiymet: '120 AZN' } },
+            { model: 'Adidas spezal', imgUrl: 'image2.png', detallar: { olcu: '39', qiymet: '450 AZN' } }
+        ];
+
+        const container = document.querySelector('#card');
+        const axtarisInput = document.querySelector('#axtaris');
+        const axtarBtn = document.querySelector('#axtarBtn');
+
+        function axtar() {
+            const yazilanModel = axtarisInput.value.trim();
+            container.innerHTML = '';
+
+            if (yazilanModel === '') {
+                container.innerHTML = `<div class="error-message">Zəhmət olmasa bir model yazın.</div>`;
+                return;
+            }
+
+            const tapilanSneaker = ayaqqabilar.find(a => a.model.toLowerCase() === yazilanModel.toLowerCase());
+
+            if (tapilanSneaker) {
+                const olcu = tapilanSneaker.detallar?.olcu ?? 'Ölçü yoxdur';
+                const qiymet = tapilanSneaker.detallar?.qiymet ?? 'Qiymət tapılmadı';
+                const imgUrl = tapilanSneaker.imgUrl;
+
+                container.innerHTML = `
+                    <div class="profile-card">
+                        <div class="avatar" style="background-image: url('${imgUrl}');"></div>
+                        <div class="name-title">${tapilanSneaker.model}</div>
+                        
+                        <div class="info-row">
+                            <span class="info-label">Ölçü (Size)</span>
+                            <span class="info-value ${olcu === 'Ölçü yoxdur' ? 'missing' : ''}">${olcu}</span>
+                        </div>
+                        
+                        <div class="info-row">
+                            <span class="info-label">Qiymət</span>
+                            <span class="info-value ${qiymet === 'Qiymət tapılmadı' ? 'missing' : ''}">${qiymet}</span>
+                        </div>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `<div class="error-message">"${yazilanModel}" modeli bazada yoxdur.</div>`;
+            }
+        }
+
+        axtarBtn.addEventListener('click', axtar);
+        axtarisInput.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                axtar();
+            }
+        });
+    </script>
+</body>
+
+</html>
